@@ -27,7 +27,7 @@ jobs:
           persist-credentials: false
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.4'
 
@@ -72,7 +72,7 @@ jobs:
       # No bundler-cache: build and push need only RubyGems, and no restored
       # cache enters the job that holds the publishing token.
       - name: Set up Ruby
-        uses: ruby/setup-ruby@b3aaceaef7e0ee231b499e7b5f49c03fc1d32199 # v1.338.0
+        uses: ruby/setup-ruby@13841a643d859a0b8166ebb0211afbf488121be4 # v1.346.0
         with:
           ruby-version: '3.4'
 
@@ -83,7 +83,7 @@ jobs:
         run: ruby .github/scripts/verify_gem.rb "iron_admin-${GITHUB_REF_NAME#v}.gem" "${GITHUB_REF_NAME#v}"
 
       - name: Configure trusted publisher credentials
-        uses: rubygems/configure-rubygems-credentials@dc5a8d8553e6ee01fc26761a49e99e733d17954a # v2.1.0
+        uses: rubygems/configure-rubygems-credentials@c6ca7f4bac0e29c9bde8eeae0a0a986b27efa05f # v2.2.0
 
       - name: Publish to RubyGems
         run: gem push "iron_admin-${GITHUB_REF_NAME#v}.gem"
